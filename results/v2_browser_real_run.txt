@@ -1,1 +1,0 @@
-PASS: 15 languages, RTL, mobile, query, translation/original UI, save, CSV, metrics

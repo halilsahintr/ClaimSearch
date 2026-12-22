@@ -1,5 +1,0 @@
-Loading local MiniLM weights (no download): /workspace/scratch/ebfcb0d6e28e/base/ClaimSearch_V4/models/minilm
-BEIR SciFact 300 queries 339 relevance judgments
-{'model': 'BM25', 'K': 5, 'Precision': 0.15799999999999997, 'Recall': 0.7284444444444444, 'MRR': 0.6132222222222222, 'nDCG': 0.6360323817543188, 'HitRate': 0.7566666666666667}
-{'model': 'Semantic', 'K': 5, 'Precision': 0.1353333333333333, 'Recall': 0.6018333333333333, 'MRR': 0.5076666666666666, 'nDCG': 0.5235385253966437, 'HitRate': 0.6233333333333333}
-{'model': 'Hybrid RRF', 'K': 5, 'Precision': 0.15066666666666664, 'Recall': 0.6877222222222222, 'MRR': 0.5975, 'nDCG': 0.6115310503603795, 'HitRate': 0.71}

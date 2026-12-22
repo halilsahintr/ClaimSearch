@@ -1,1 +1,0 @@
-PASS: dual tabs, account-required save, recovery reset, cross-tab persistence, settings, theme, language, requests, metrics, mobile; no page errors.

@@ -1,4 +1,0 @@
-# Model package notices
-- Facebook/Meta NLLB-200 distilled 600M: https://huggingface.co/facebook/nllb-200-distilled-600M — CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/legalcode. Model card describes research-only/general domain translation, not certified or domain-specific use. Changes made: stored original weight tensors as FP16 SafeTensors to reduce archive size. No training or vocabulary changes. Author: Meta AI / NLLB team; cite Costa-jussà et al., No Language Left Behind (2022), https://arxiv.org/abs/2207.04672.
-- sentence-transformers/multi-qa-MiniLM-L6-cos-v1: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 — Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0. Original weights unchanged. Attribution to sentence-transformers model authors.
-- SciFact data license separately preserved under data/SOURCE_LICENSE.md.

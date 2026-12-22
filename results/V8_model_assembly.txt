@@ -1,6 +1,0 @@
-Extracting ClaimSearch_V4_Paket_2.zip
-Extracting ClaimSearch_V4_Paket_3.zip
-Verifying nllb.01.chunk
-Verifying nllb.02.chunk
-Verifying nllb.03.chunk
-Offline model package assembled. No download required.
