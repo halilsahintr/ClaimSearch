@@ -1,105 +1,151 @@
-# ClaimSearch V8 — Scientific Literature Retrieval
+# ClaimSearch V8
 
-An academic NLP and information retrieval project for retrieving papers relevant to a scientific claim. Built for Afyon Kocatepe University, Computer Engineering.
+**Bilimsel araştırma iddiasına ilgili makale bulma | Scientific claim-to-paper retrieval**
 
-## V8 final validation update (22 December 2026)
-Apply this cumulative update to a complete V4–V7 installation. See [V8 installation](docs/V8_KURULUM.md).
-- Smart search retains its conservative relevance gate; when empty, the interface offers explicit BM25 or MiniLM retrieval without repeating the online request, clearly labeling the unfiltered candidates.
-- User-facing BM25 omits zero-score padding. Raw BEIR rankings and official experiment remain unchanged; all 300 test queries were reproduced with the local MiniLM weights.
-- V7 account database/session and preferences are preserved. Test accounts and browser caches are not included.
-- New tests and the separate smart-coverage audit are included. See [V8 verification](docs/V8_TEST_RAPORU.md).
+Afyon Kocatepe Üniversitesi · Bilgisayar Mühendisliği · Doğal Dil İşleme dönem projesi
+**Geliştirici:** Halil İbrahim Şahin · **Danışman:** Dr. Öğr. Üyesi Özkan Aslan
 
-## V7 update (22 December 2026)
-Overlay this update on an existing complete V4/V5/V6 folder. See [V7 guide](docs/V7_KURULUM.md).
-- Query language is always selected manually (Turkish by default); available result counts are 5, 10 and 20.
-- Site search exposes Smart, BM25 and MiniLM cosine retrieval. The online tab is independent of the selected site method.
-- Uses a new empty account database and new session cookie. Old users, saves and requests are not migrated. Old account database remains on disk for deliberate removal. No demo accounts bundled.
-- Keeps the V6 official BEIR evaluation and error analysis intact.
+[Kurulum ve kullanım](KURULUM.md) · [V8 sonuç raporu (PDF)](docs/ClaimSearch_V8_Sonuc_Raporu_Public.pdf) · [Test raporu](docs/V8_TEST_RAPORU.md) · [API](docs/API.md)
 
-## V6 update (historical)
-Apply this archive directly to an existing complete V4 or V5 installation, next to `run.py`. Keep models, data, embeddings and .venv; no new dependencies or model weights. See [V6 installation and reproduction guide](docs/V6_KURULUM.md).
+ClaimSearch, bir araştırma iddiasını alarak bilimsel makale özetleri arasında bilgi getirme (information retrieval) yapar. Yerel SciFact koleksiyonunda BM25 ve MiniLM kosinüs benzerliğini karşılaştırır; ayrı çevrimiçi sekme ile OpenAlex ve PubMed üzerinden yeni kaynak aramaya imkân verir. **İddianın doğruluğuna karar vermez.**
 
-- Visible Settings button and Settings shortcut in the profile menu; Ocean is the default for first-time visitors and new accounts. Saved preferences remain unchanged.
-- Optional accounts, saved articles, password recovery codes, article requests, two distinct result tabs. Online search is an extension, not part of the academic benchmark.
-- 199 language/script options excluding Kurdish (Kurmanji and Sorani) and Hebrew; Turkish and English UI bundled. Other translations use the existing offline model and cache.
-- Site search uses only the fixed SciFact corpus. Online results never enter that benchmark.
-- The academic performance page foregrounds the two required methods at Recall@5 on the 300 BEIR test queries and 339 positive judgments. RRF is supplementary.
+## Hızlı başlangıç
 
-| Method | Recall@5 | Precision@5 | MRR@5 | nDCG@5 |
-|---|---:|---:|---:|---:|
-| BM25 | 72.84% | 15.80% | 61.32% | 63.60% |
-| MiniLM cosine | 60.18% | 13.53% | 50.77% | 52.35% |
-| Hybrid RRF (extra) | 68.77% | 15.07% | 59.75% | 61.15% |
+Python 3.11 önerilir. İlk kurulumda internet ve model dosyaları için yeterli disk alanı gerekir (en az 8 GB boş alan önerilir).
 
-Reproduce: `python -m claimsearch.evaluate_beir`. Source: [BEIR/SciFact](https://huggingface.co/datasets/BeIR/scifact), [official judgments](https://huggingface.co/datasets/BeIR/scifact-qrels), [local provenance](data/BEIR_QRELS_SOURCE.md). Results and error examples are in `results/` and the performance screen. Older scores on 188 evidence-bearing claims are a distinct evaluation, not comparable directly.
-
-## Features
-
-- **SciFact:** fixed benchmark of 5,183 scientific abstracts, 809 training, 300 development and 300 test claims. BM25, MiniLM cosine similarity and reciprocal rank fusion.
-- **Live literature:** OpenAlex and PubMed search in parallel (Semantic Scholar optional with key); relevance filtering using MiniLM and content terms; source labels, publication year and canonical links.
-- **Cached literature:** persistent SQLite storage, DOI/title-based deduplication, cached live results for repeated queries; excluded from the SciFact tab and benchmark. Identical live queries reuse cache for 24 hours (partial failures retry after five minutes); refresh manually to query again. No unsolicited background collection.
-- **199 language/script choices**, including Turkish; no Kurdish or Hebrew. Local translation; English and Turkish UI bundled, other UI languages generated and cached on demand.
-- Local models: no implicit Hugging Face downloads. Original English source remains available.
-- Saved papers, CSV export, evaluation dashboard, FastAPI docs.
-
-## Optional update of an existing V3 installation (Windows)
-1. Stop the running server with Ctrl+C.
-2. Extract the V4 update ZIP **into the existing ClaimSearch_V3 folder**, next to run.py. Replace the matching files.
-3. Keep models/, the existing virtual environment (.venv), supplemental model archives and data/live.sqlite3. No new dependencies or model weights are required.
-4. Open **Command Prompt (CMD)** in that folder:
+**Windows (CMD)**
 ```cmd
-.venv\Scripts\python.exe run.py
-```
-Open http://127.0.0.1:8000 and refresh with Ctrl+F5.
-
-The V6 interface presents site and online result tabs for the same query, with a conservative relevance gate on user-facing retrieval. The fixed-corpus benchmark evaluates raw rankings without this gate. A zero result is not evidence that a claim is false.
-
-## First installation on Windows (CMD, Python 3.11)
-1. Extract `ClaimSearch_V4_Paket_1.zip`.
-2. Place `ClaimSearch_V4_Paket_2.zip` and `ClaimSearch_V4_Paket_3.zip` inside the extracted ClaimSearch_V4 folder, next to run.py. Do not extract the two supplemental ZIPs.
-3. Open CMD there and run:
-```cmd
+git clone https://github.com/halilsahintr/ClaimSearch.git
+cd ClaimSearch
 py -3.11 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**Linux**
+```bash
+git clone https://github.com/halilsahintr/ClaimSearch.git
+cd ClaimSearch
+python3.11 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+```
+
+### Modelleri kur ve çalıştır
+
+Bu repo kaynak kodunu, 5.183 belgelik korpusu ve hazır vektörleri içerir; büyük model ağırlıkları dahil değildir.
+
+- Mevcut V4–V8 kurulumun varsa, çalışan **models/** klasörünü yeni repoda `run.py` ile aynı seviyeye kopyala. Paketli kurulumun varsa [kurulum rehberindeki](KURULUM.md) adımları izle.
+- İlk kez kuruyorsan [model indirme rehberini](KURULUM.md#model-dosyalari) kullan. Modeller açıkça indirilir, uygulama kendiliğinden model indirmez.
+
+```cmd
 .venv\Scripts\python.exe run.py
 ```
-Open http://127.0.0.1:8000. The first run verifies and assembles the local model files automatically. No model downloads. Python dependencies need internet on first install. Keep at least 8 GB of free disk space including the archives, model assembly and Python dependencies. No BAT file.
-NLLB stored as FP16; original MiniLM weights unchanged. NLLB revision f8d333a098d19b4fd9a8b18f94170487ad3f821d; MiniLM revision b207367332321f8e44f96e224ef15bc607f4dbf0. Model licenses below.
-Linux: `python3 -m venv .venv`, `./.venv/bin/python -m pip install -r requirements.txt`, `./.venv/bin/python run.py`.
-## Live sources
-Enter a scientific claim and search. Switch to the online results tab; the site tab is independent of online search. Previously fetched live results may be reused from the online query cache.
 
-Online retrieval sends the English search query to external providers; the SciFact backend itself does not (the main interface requests both tabs, including the online one). Provider APIs may impose quotas, return 429, require keys, or omit abstracts. The UI identifies unavailable providers and falls back to available sources or cached data. Configure optional credentials as environment variables, for example `export SEMANTIC_SCHOLAR_API_KEY=...` (never commit keys). Also supported: `OPENALEX_API_KEY`, `NCBI_API_KEY`. No bulk scraping, no full-text access. Database: `data/live.sqlite3` (excluded from Git).
+Linux: `./.venv/bin/python run.py`
 
-Official API references: [OpenAlex](https://help.openalex.org/api/), [Semantic Scholar](https://api.semanticscholar.org/api-docs/), [PubMed E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/).
+Tarayıcıda **http://127.0.0.1:8000** adresini aç. REST API'nin Swagger arayüzü: **http://127.0.0.1:8000/docs**.
 
-## Historical V1/V3 benchmark results (SciFact dev, English)
-188 evidence-bearing development claims, 112 excluded without evidence. Not live-search metrics and not official test-set scores.
+## Nasıl kullanılır?
 
-| Method | Recall@10 | MRR@10 | nDCG@10 | Recall@20 |
+1. Sorgu dilini seç (varsayılan Türkçe).
+2. Bilimsel iddianı yaz. Örnek: `D vitamini kalsiyum emilimini artırır.` veya `Vitamin D increases calcium absorption.`
+3. Akıllı Arama, BM25 ya da MiniLM yöntemini ve 5, 10 veya 20 sonuç seçeneğini belirle.
+4. **Site** sekmesinde sabit SciFact koleksiyonuna, **İnternet** sekmesinde ayrı canlı kaynaklara eriş.
+5. Akıllı Arama boşsa alternatif yönteme geç. Filtrelenmemiş aday uyarısını dikkate al.
+6. Makale başlığını ve özetini çevirebilir, özgün metni inceleyebilir, CSV çıktısı alabilirsin. Hesap oluşturarak makale kaydedebilir, talep gönderebilir ve tema/dil seçimini saklayabilirsin.
+
+### Uygulama ekranları
+
+**Akıllı Arama: boş sonuç ve alternatif arama seçenekleri**
+
+![V8 gerçek tarayıcı testi: boş Akıllı Arama](results/v8_empty_smart.png)
+
+**BM25: alternatif aday listesi ve uyarı**
+
+![V8 gerçek tarayıcı testi: BM25 adayları](results/v8_broadened_bm25.png)
+
+Bu ekran görüntülerinde yerel arama gerçek, internet bölümü kontrollü simülasyondur. Canlı kaynak doğrulaması ayrı yapılmıştır.
+
+## Sistem mimarisi
+
+```mermaid
+flowchart TD
+    A[Kullanıcı / Web arayüzü] --> B[FastAPI]
+    B --> C[NLLB: gerektiğinde sorgu çevirisi]
+    C --> D[SciFact sabit koleksiyonu]
+    D --> E[BM25]
+    D --> F[MiniLM + kosinüs]
+    E --> G[Akıllı filtre / alternatif adaylar]
+    F --> G
+    B --> H[OpenAlex / PubMed / isteğe bağlı Semantic Scholar]
+    H --> I[Çevrimiçi sonuçlar ve SQLite önbelleği]
+    G --> A
+    I --> A
+    B --> J[SQLite: hesap, tercihler, kayıtlar, talepler]
+```
+
+Hibrit RRF, akademik karşılaştırmada ve API'de ek sıralama yöntemidir. İnternet araması ve çeviri, sabit İngilizce BEIR deneyinden ayrıdır.
+
+## Akademik deney — BEIR / SciFact
+
+5.183 makale özeti · 300 test iddiası · 339 pozitif ilgililik eşleşmesi · 384 boyutlu MiniLM vektörleri.
+
+| Yöntem | Recall@5 | Precision@5 | MRR@5 | nDCG@5 |
 |---|---:|---:|---:|---:|
-| BM25 | .9158 | .7822 | .8110 | .9437 |
-| MiniLM | .8168 | .6750 | .7064 | .8684 |
-| Hybrid RRF | .9184 | .7710 | .8015 | .9662 |
+| **BM25** | **72,84%** | **15,80%** | **61,32%** | **63,60%** |
+| MiniLM | 60,18% | 13,53% | 50,77% | 52,35% |
+| Hibrit RRF | 68,77% | 15,07% | 59,75% | 61,15% |
 
-Retrieval scores indicate relevance, not scientific truth. Machine translation can misinterpret technical terms. Full papers are not included; external articles may have no abstract. Live collection is separate from the fixed experimental corpus. No systematic evaluation of cross-lingual or live search relevance yet.
+![BEIR Recall@5 yöntem karşılaştırması](docs/recall_at_5.png)
 
-## Repository and distribution
+Akıllı Arama ayrı uygulama ölçümünde %54,53 Recall@5 ve 62 boş sorgu üretmiştir. Bu 62 sorgunun 40'ında BM25 veya MiniLM ilk beşte en az bir ilgili belge bulmuştur. Bu bir doğruluk sınıflandırma ölçümü değildir.
 
-Commit source, benchmark data (preserved source license), embeddings, notebook, docs and tests. Never commit the model weights, ZIPs, virtual environment, local database or secrets. Publish the three package archives as separate GitHub Release assets, subject to their licenses. If publishing the project, retain all third-party notices and restrict NLLB weights to noncommercial use. Source repository alone is intentionally small.
+[Ham metrikler](results/beir_model_comparison.csv) · [Sorgu bazlı sonuçlar](results/beir_per_query_metrics.csv) · [İlk beş sıralama](results/beir_top5_rankings.csv) · [Boş sonuç denetimi](results/smart_audit.csv)
 
-## Tests
+## Test ve doğrulama
+
+22 Aralık 2026 tarihli Linux/CPU testinde 66/66 otomatik test geçti. MiniLM ve NLLB gerçek model testleri, 199 dil kodu için toplu model üretimi, canlı OpenAlex/PubMed isteği ve gerçek Chromium tarayıcı senaryoları ayrı doğrulandı. Dil testi bilimsel çeviri kalitesi ölçümü değildir. Windows kurulum adımları sağlanmıştır; önceki tam model testi Windows'ta yapılmamıştır.
+
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
+python -m claimsearch.evaluate_beir
+python -m claimsearch.audit_smart
 ```
-Complete tests need the installed model bundle. Model-free CI: `python -m unittest tests.test_api tests.test_core tests.test_translation tests.test_live tests.test_relevance tests.test_v5 tests.test_v8 -v`. `python -m tests.live_translation` exercises the local model. API docs: `/docs`.
 
-## Sources and licenses
-- Wadden et al. (2020), [SciFact](https://aclanthology.org/2020.emnlp-main.609/). Corpus ODC-By 1.0; claims/evidence CC BY 4.0. See `data/SOURCE_LICENSE.md`.
-- [MiniLM](https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1), Apache-2.0.
-- [NLLB-200 distilled 600M](https://huggingface.co/facebook/nllb-200-distilled-600M), CC BY-NC 4.0, research model (noncommercial distribution/use). Weight storage converted to FP16; no retraining.
-- Live API content remains subject to provider terms and article rights. Do not redistribute the cached database indiscriminately.
-- Prior V1/V2 academic documentation is preserved in `docs/`; V8 is the current update.
+Bu komutları etkin sanal ortamda çalıştır. Tam test için modeller gerekir. Model olmadan çalıştırılabilecek CI alt kümesi ve tarayıcı testleri [kurulum rehberinde](KURULUM.md) açıklanır.
 
-Türkçe V6 güncelleme: [docs/V6_KURULUM.md](docs/V6_KURULUM.md).
+[66 test kaydı](results/V8_unit_tests.txt) · [BEIR yeniden üretim kaydı](results/V8_beir_reproduction.txt) · [Dil testi](results/V8_language_batch.txt) · [Canlı API örneği](results/v8_live_sources.json) · [GitHub Actions](https://github.com/halilsahintr/ClaimSearch/actions)
+
+## Proje yapısı
+
+```text
+ClaimSearch/
+  claimsearch/    # FastAPI, arama, çeviri, oturum, canlı sağlayıcılar
+  static/         # Web arayüzü
+  data/           # SciFact ve BEIR etiketleri
+  artifacts/      # Hazır belge vektörleri ve manifest
+  notebooks/      # Deney defteri
+  docs/           # Akademik rapor, kurulum ve geçmiş sürümler
+  results/        # CSV, test kanıtları ve ekran görüntüleri
+  tests/          # Birim, entegrasyon ve tarayıcı senaryoları
+  models/         # Yerelde kurulur, Git'e dahil edilmez
+  run.py          # Yerel sunucuyu başlatır
+```
+
+## Belgeler
+
+- [Güncel V8 kurulum/kullanım](KURULUM.md)
+- [Akademik sonuç raporu (PDF, 22 sayfa; öğrenci numarası gizlendi; teslim anındaki kayıt)](docs/ClaimSearch_V8_Sonuc_Raporu_Public.pdf)
+- [V8 test raporu](docs/V8_TEST_RAPORU.md)
+- [V8 güncelleme açıklaması](docs/V8_KURULUM.md)
+- [Çok dilli işlemler](docs/MULTILINGUAL.md)
+- [Eski V1–V7 belgeleri](docs/) (tarihsel; güncel BEIR değerleriyle karıştırılmamalıdır)
+
+## Kaynaklar, lisanslar ve sınırlar
+
+- [SciFact (Wadden vd., 2020)](https://aclanthology.org/2020.emnlp-main.609/) ve [BEIR/SciFact](https://huggingface.co/datasets/BeIR/scifact) — [veri lisansı](data/SOURCE_LICENSE.md), [qrels kaynağı](data/BEIR_QRELS_SOURCE.md).
+- [MiniLM](https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1) — Apache-2.0.
+- [NLLB](https://huggingface.co/facebook/nllb-200-distilled-600M) — CC BY-NC 4.0; araştırma ve ticari olmayan kullanım. [Model bildirimleri](docs/THIRD_PARTY_MODELS.md).
+- Proje için ayrıca açık kaynak kod lisansı seçilmemiştir; üçüncü taraf lisansları kendi bileşenlerine uygulanır.
+- Tam bilimsel makale metinleri içerilmez. İlgililik skoru bilimsel doğruluk değildir. Canlı servisler kota, anahtar ve erişime bağlıdır. Çeviri teknik terimleri yanlış aktarabilir.
+- İnternet sekmesi sorguyu harici sağlayıcılara iletir. Gerçek API anahtarları, hesap verileri ve model ağırlıkları repoya yüklenmemelidir.
