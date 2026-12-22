@@ -1,0 +1,7 @@
+Verifying nllb.01.chunk
+Verifying nllb.02.chunk
+Verifying nllb.03.chunk
+Verifying nllb.04.chunk
+Offline model package assembled. No download required.
+81ceb9424a384857cac9d899902a7ff8f4ef517706540ca8c81aed4f8e874c04  v3_assembly_check/models/nllb/model.safetensors
+81ceb9424a384857cac9d899902a7ff8f4ef517706540ca8c81aed4f8e874c04  ClaimSearch_V3/models/nllb/model.safetensors

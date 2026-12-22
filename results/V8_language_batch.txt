@@ -1,0 +1,18 @@
+Loading local NLLB weights (no download): <PROJECT_ROOT>/models/nllb
+12 199 completed
+24 199 completed
+36 199 completed
+48 199 completed
+60 199 completed
+72 199 completed
+84 199 completed
+96 199 completed
+108 199 completed
+120 199 completed
+132 199 completed
+144 199 completed
+156 199 completed
+168 199 completed
+180 199 completed
+192 199 completed
+199 199 completed

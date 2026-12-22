@@ -1,0 +1,27 @@
+{
+  "query": "D vitamini eksikliği kemik sağlığını etkiler.",
+  "translated_query": "Vitamin D deficiency affects bone health.",
+  "paper_id": 30720103,
+  "paper_original_title": "Vitamin D status: measurement, interpretation, and clinical application.",
+  "paper_translated_title": "D vitamini durumu: ölçüm, yorum ve klinik uygulama.",
+  "paper_translation_pass": true,
+  "counts": {
+    "bm25-5": 5,
+    "bm25-10": 10,
+    "bm25-20": 20,
+    "semantic-5": 5,
+    "semantic-10": 10,
+    "semantic-20": 20,
+    "smart-5": 5,
+    "smart-10": 10,
+    "smart-20": 20,
+    "hybrid-5": 5,
+    "hybrid-10": 10,
+    "hybrid-20": 20
+  },
+  "real_live": {
+    "state": "live",
+    "provider_errors": {},
+    "result_count": 5
+  }
+}

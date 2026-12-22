@@ -1,0 +1,1 @@
+live {'semantic_scholar': 'HTTP 429'} [('Vitamin D, bone health, and other health benefits in pediatric patients', ['openalex']), ('The Importance of Vitamin K and the Combination of Vitamins K and D for Calcium Metabolism and Bone Health: A Review.', ['pubmed']), ('Vitamin D: Bone Health and Beyond', ['openalex'])]

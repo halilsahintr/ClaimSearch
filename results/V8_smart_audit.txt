@@ -1,0 +1,2 @@
+Loading local MiniLM weights (no download): <PROJECT_ROOT>/models/minilm
+{"queries": 300, "empty": 62, "strict_recall_at_5": 0.5452777777777778, "empty_with_bm25_gold": 37, "empty_with_semantic_gold": 20, "empty_with_either_gold": 40}
