@@ -1,0 +1,10 @@
+Extracting ClaimSearch_V3_Models_01.zip
+Extracting ClaimSearch_V3_Models_02.zip
+Extracting ClaimSearch_V3_Models_03.zip
+Extracting ClaimSearch_V3_Models_04.zip
+Extracting ClaimSearch_V3_Models_Config.zip
+Verifying nllb.01.chunk
+Verifying nllb.02.chunk
+Verifying nllb.03.chunk
+Verifying nllb.04.chunk
+Offline model package assembled. No download required.

@@ -1,0 +1,7 @@
+# Keep the corpus and qrels identical across Windows/Linux checkouts.
+data/corpus.jsonl -text
+data/claims_*.jsonl -text
+data/beir_test_qrels.tsv -text
+artifacts/*.npy binary
+*.pdf binary
+*.png binary

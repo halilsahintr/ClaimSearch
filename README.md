@@ -9,6 +9,7 @@
 | [01 — ClaimSearch V8 Proje ZIP](01_ClaimSearch_V8_Proje.zip) | Güncel proje kodları, veri seti, model kurulum aracı ve test dosyaları |
 | [02 — Proje sonuç raporu (PDF)](02_ClaimSearch_V8_Sonuc_Raporu.pdf) | Akademik rapor, ekran görüntüleri, deney ve test sonuçları |
 | 03 — Çalıştırma talimatı | Bu sayfa |
+| [04 — Açık proje dosyaları](04_ClaimSearch_V8_Kaynak_Kod/) | ZIP'in klasör halinde incelenebilir sürümü |
 
 ## Projeyi çalıştırma (Windows)
 

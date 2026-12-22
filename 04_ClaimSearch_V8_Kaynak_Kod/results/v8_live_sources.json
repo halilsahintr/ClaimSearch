@@ -1,0 +1,56 @@
+{
+  "state": "live",
+  "provider_errors": {},
+  "papers": [
+    {
+      "doc_id": "live-3c9d790ad90cc14571580a5ca789429d",
+      "title": "Vitamin D and Bone Disease",
+      "doi": "10.1155/2013/396541",
+      "url": "https://doi.org/10.1155/2013/396541",
+      "providers": [
+        "openalex"
+      ],
+      "score": 0.82636
+    },
+    {
+      "doc_id": "live-e398bfedcc9b9f06ab107afffd0df8b4",
+      "title": "Vitamin D and Bone Health; Potential Mechanisms",
+      "doi": "10.3390/nu2070693",
+      "url": "https://doi.org/10.3390/nu2070693",
+      "providers": [
+        "openalex"
+      ],
+      "score": 0.81268
+    },
+    {
+      "doc_id": "live-f20681155c60cf9eef9e1489db54f703",
+      "title": "Vitamin D Deficiency in Chronic Childhood Disorders: Importance of Screening and Prevention.",
+      "doi": "10.3390/nu15122805",
+      "url": "https://doi.org/10.3390/nu15122805",
+      "providers": [
+        "pubmed"
+      ],
+      "score": 0.80627
+    },
+    {
+      "doc_id": "live-2ee0bc194b4f7d9f0487cf4670616197",
+      "title": "Vitamin D deficiency in adults",
+      "doi": "10.18773/austprescr.2010.053",
+      "url": "https://doi.org/10.18773/austprescr.2010.053",
+      "providers": [
+        "openalex"
+      ],
+      "score": 0.80302
+    },
+    {
+      "doc_id": "live-81a470e618a9bd7fc094ad18b7814aa2",
+      "title": "Vitamin D and bone health: from physiological function to disease association.",
+      "doi": "10.1186/s12986-025-01011-1",
+      "url": "https://doi.org/10.1186/s12986-025-01011-1",
+      "providers": [
+        "pubmed"
+      ],
+      "score": 0.79013
+    }
+  ]
+}

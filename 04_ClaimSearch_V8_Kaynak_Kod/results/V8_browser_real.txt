@@ -1,0 +1,1 @@
+PASS: real strict empty, explicit BM25 recovery without repeating live query, raw disclosure, CSV download, real MiniLM, mobile layout; no JS page errors.
